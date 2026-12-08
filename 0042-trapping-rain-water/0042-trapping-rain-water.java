@@ -1,24 +1,30 @@
+
 class Solution {
-    public int trap(int[] height) {
-        int l=0;
-        int r=height.length-1;
-        int tcap=0;
-        int lmax=height[0],rmax=height[height.length-1];
-        while(l<r){
-            if(lmax<rmax){
-                l++;
-                lmax=Math.max(lmax,height[l]);
-                tcap+=(lmax-height[l]);
+    public int maxArea(int[] height) {
+
+        int left = 0;
+        int right = height.length - 1;
+
+        int maxArea = 0;
+
+        while (left < right) {
+
+            int width = right - left;
+
+            int minHeight = Math.min(height[left], height[right]);
+
+            int area = width * minHeight;
+
+            maxArea = Math.max(maxArea, area);
+
+            if (height[left] < height[right]) {
+                left++;
             }
-            else{
-                r--;
-                rmax=Math.max(rmax,height[r]);
-                tcap+=(rmax-height[r]);
+            else {
+                right--;
             }
         }
-        return tcap;
 
-
-        
+        return maxArea;
     }
 }
